@@ -9,6 +9,21 @@ Call `list_workspaces`.
 If there's only one, use it; if the person named one, use that; otherwise ask them once which to use.
 You need to be an owner or a contributor there to publish; a viewer only reads.
 
+## Versions
+
+Call `get_workspace`: `versions` is `true` when the workspace keeps every version of its answers, and is absent when it doesn't.
+Tell which it is before the first round, as what a replace does differs, and the rest of this file says where.
+
+Where versions are kept:
+
+- every round stays, and the answer's link always shows the latest;
+- each round has a number and its own link, which opens only for the workspace's people, whoever can open the answer, so someone given the answer with `share_answer` can't open it;
+- a `ready` reply from `replace_answer` gives the round's `number` and `version_link`;
+- `get_answer` gives the `number` its link serves and how many versions are `versions_kept`;
+- `list_answer_versions` lists the answer's rounds, the latest as `latest` and the older ones newest first, each with its `number` and `link`.
+
+Where they aren't, none of these are there, and a replace removes the old round for good.
+
 ## Who can open it
 
 A new answer takes its workspace's default, which `get_workspace` gives as `new_answers`, and every reply gives as `who_can_open`.
@@ -60,7 +75,8 @@ Each option's case and its tradeoff go in your reply, not on its page.
 Keep each option's name and file name the same in every later round.
 
 When the person picks one, replace the answer with that option alone.
-First tell them which options will be gone from the link, and that they're gone for good.
+Where versions are kept, the round that held every option stays at its own link, so nothing is lost.
+Anywhere else, first tell them which options will be gone from the link, and that they're gone for good.
 If they want to keep one, publish it as a separate answer before you replace.
 
 ## Revise it, round by round
@@ -74,7 +90,11 @@ Each round replaces the answer at the same link, keeping its ID and who can open
    - `pending` means the link still opens the last round: call it again with the same token.
    - `failed` leaves the last round in place, with the reason: fix it, and start over with a new token.
 
-What the answer served before is gone for good once a replacement completes.
+Where versions aren't kept, what the answer served before is gone for good once a replacement completes.
+Where they are, it stays at its version's own link.
+
+To bring an earlier round back, replace the answer with that round's files again: it becomes a new version, and the link shows it.
+Keep each round's folder or archive until the person is done, so a round can be sent again.
 
 After a round is ready, tell the person the link may show the old page for a moment.
 
@@ -92,6 +112,7 @@ Each round's reply to the person holds:
 
 - the link, and whether it's ready;
 - who can open it;
+- where versions are kept, each round's own link, with its number, so the person can open rounds side by side, from `list_answer_versions`;
 - for a round of options, each option's case and its main tradeoff;
 - your assumptions, in one line;
 - what you'd like them to tell you, such as which option to keep or what to change.

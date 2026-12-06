@@ -15,6 +15,7 @@ It works through ILTTU's MCP server, which this plugin connects; if its tools ar
 4. **Publish it.** Upload it with `start_upload`, then read it with `get_answer` until it's ready: `references/publishing.md`.
 5. **Hand back the link.** Say what it shows, who can open it, and what you'd like them to tell you.
 6. **Revise it.** Change what they ask for, and replace the answer with `replace_answer`, so the link stays the same.
+   Where the workspace keeps versions, each round also keeps its own link.
 
 ## The page's shape
 
@@ -58,7 +59,8 @@ Look at the page at 1,440 and 375 wide, in light and dark, before you hand it ba
 
 - A design is an HTML answer, never Markdown: `publish_answer` and `.md` files render text in one of ILTTU's styles, not your page.
 - A new answer takes its workspace's default for who can open it: say which it is, and never make it open to anyone with the link unless the person asks.
-- Replacing an answer removes what it served before, for good, so say what will go before you replace it.
+- Where a workspace keeps every version of its answers, which `get_workspace` says with `versions`, a replaced round stays at its own link.
+  Anywhere else, replacing an answer removes what it served before, for good, so say what will go before you replace it.
 - On any refusal from `replace_answer`, read the answer again with `get_answer` and go by what it says, never by the refusal's words.
 
 ## Designing well
