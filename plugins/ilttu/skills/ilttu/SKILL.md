@@ -32,7 +32,7 @@ ILTTU is invite-only, so the person needs an invitation first, and must have sig
 The browser opens ILTTU's sign-in page on `auth.ilttu.com`, then returns to Claude Code.
 Never ask for the token, and never put it in a message or a file.
 
-A sign-in is kept when the plugin is reinstalled or updated, so a person who expects to start over is likely still signed in: `whoami` says so, and `claude mcp get plugin:ilttu:ilttu` says `Connected`.
+A sign-in is kept when the plugin is reinstalled, so a person who expects to start over is likely still signed in: `whoami` says so, and `claude mcp get plugin:ilttu:ilttu` says `Connected`.
 To start over, or to sign in as someone else, run `claude mcp logout plugin:ilttu:ilttu` and then `claude mcp login plugin:ilttu:ilttu` in a shell.
 
 ## When signing in fails
