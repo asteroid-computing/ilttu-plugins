@@ -21,7 +21,9 @@ It works through ILTTU's MCP server, which this plugin connects; if its tools ar
 - One `index.html` at the top, with its styles, scripts, images and fonts beside it, linked by relative paths.
 - A page that is one file goes up as a `.html` file; one with other files goes up as a `.zip`, `.tar`, `.tar.gz` or `.tgz`.
 - Fluid, not fixed: a `max-width` container with side padding, and grids that fall to one column at phone width.
-- Fonts from Google Fonts, as a `<link>` in the `<head>`, each with a system fallback.
+- Fonts from the person's design system or brand files when they have font files, packed beside `index.html` and loaded with `@font-face` rules; a design system that already loads its own, such as the one `ilttu-design init` copies in, needs nothing more.
+  Otherwise from Google Fonts, as a `<link>` in the `<head>`.
+  Each with a system fallback.
 - Scripts from a CDN pinned to an exact version, such as `htmx.org@2.0.4`, never a range or `latest`.
 - A `<title>`, which becomes the answer's title.
 
