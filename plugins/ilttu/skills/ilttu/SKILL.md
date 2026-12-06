@@ -16,7 +16,9 @@ Call ILTTU's `whoami` tool, and tell the person who it says they are.
 - `kind` `person`: the connection acts for a person, and `email` says who.
 - `kind` `key`: the connection acts for a workspace key, and `workspace`, `name` and `role` say which.
 
-If the tool isn't there and nobody has signed in here yet, sign in as below.
+If the tool isn't there, the tools may only need loading: a client that defers tools lists ILTTU's by name and loads them when it searches for them, such as with `ToolSearch` and `select:mcp__plugin_ilttu_ilttu__whoami`.
+Try that before you sign in; a sign-in that is already there needs no more.
+If they aren't listed at all and nobody has signed in here yet, sign in as below.
 A session that was open during the sign-in may need `/reload-plugins`, or a new session, before the tool appears.
 If it's still not there after that, the rows for 403, 404 and 401 in the table below are the likely reason.
 
@@ -29,6 +31,9 @@ ILTTU is invite-only, so the person needs an invitation first, and must have sig
 
 The browser opens ILTTU's sign-in page on `auth.ilttu.com`, then returns to Claude Code.
 Never ask for the token, and never put it in a message or a file.
+
+A sign-in is kept when the plugin is reinstalled, so a person who expects to start over is likely still signed in: `whoami` says so, and `claude mcp get plugin:ilttu:ilttu` says `Connected`.
+To start over, or to sign in as someone else, run `claude mcp logout plugin:ilttu:ilttu` and then `claude mcp login plugin:ilttu:ilttu` in a shell.
 
 ## When signing in fails
 
