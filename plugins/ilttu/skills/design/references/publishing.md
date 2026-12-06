@@ -37,19 +37,14 @@ Then pack that same folder, from inside it, so `index.html` is at the top, such 
 
 ## Publish the first round
 
-1. Call `start_upload` with the file's name, its size in bytes and the workspace's ID.
-2. Within 5 minutes, send one multipart POST to the `url` it returns, with each of its `fields` in order and then the file as the field named `file`.
+1. Call `start_upload` with the file's name, its exact size in bytes and the workspace's ID.
+   Get the size with `wc -c < design.zip`, and send the name as it is in the folder that holds the file, with no path.
+2. Within 5 minutes, run the `command` it returns in the folder that holds the file, as it is, with nothing retyped.
+   It is one `curl` command that sends the file by the name you gave, so a file of any other size, or under another name, is refused.
 3. Read the answer with `get_answer`, using the `id` from the reply, until its `status` is no longer `pending`.
 
-A shell with `curl` and `jq` can send the POST, with the reply saved as `reply.json`:
-
-```bash
-args=(); while IFS= read -r kv; do args+=(--form-string "$kv"); done < <(jq -r '.fields | to_entries[] | "\(.key)=\(.value)"' reply.json)
-curl -sS --fail-with-body "${args[@]}" -F "file=@design.zip" "$(jq -r .url reply.json)"
-```
-
-`--form-string` sends each field as it is, even one that starts with `@` or `<`.
-The reply holds a short-lived upload credential: keep it out of your messages to the person, and delete the file once it's sent.
+The command holds a short-lived upload credential: keep it out of your messages to the person.
+If the shell can't reach the upload host, `upload_host` in the reply names it: in claude.ai, tell the person `allow_steps` word for word; anywhere else, ask them to allow that domain.
 
 When `get_answer` says `ready`, it gives the answer's `link` and its `version`, which the next round needs.
 `failed` gives the reason: fix what it names and start again with `start_upload`, which makes a new answer.
@@ -72,8 +67,8 @@ If they want to keep one, publish it as a separate answer before you replace.
 
 Each round replaces the answer at the same link, keeping its ID and who can open it.
 
-1. Call `replace_answer` with the answer's ID, the `version` from the last `ready` reply, the new file's name and size, and a new token for this round, such as `ferry-round-3-k2p7`.
-2. Within 5 minutes, send the multipart POST to the `url` it returns, as for the first round.
+1. Call `replace_answer` with the answer's ID, the `version` from the last `ready` reply, the new file's name and exact size in bytes, and a new token for this round, such as `ferry-round-3-k2p7`.
+2. Within 5 minutes, run the `command` it returns in the folder that holds the file, as for the first round.
 3. Call `replace_answer` again with the same token and file, which waits up to 20 seconds and starts nothing new.
    - `ready` gives the new `version`, which the next round sends.
    - `pending` means the link still opens the last round: call it again with the same token.
